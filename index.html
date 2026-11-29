@@ -3,110 +3,122 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AA FARM SERVICE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f4f6;color:#252631;font-family:Arial,sans-serif}
-header{background:#202127;color:white;padding:17px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:20px;font-weight:900}
-.logo span{color:#9b8aff}
-main{max-width:900px;margin:auto;padding:20px 15px}
-.hero{background:white;border:1px solid #e5e5e5;border-radius:15px;padding:25px;margin-bottom:22px}
-.status{color:#259c59;font-size:12px}
-.hero h1{font-size:27px;margin:13px 0}
-.hero p{color:#777;font-size:14px;line-height:1.7}
-.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.card{background:white;border:1px solid #e5e5e5;border-radius:13px;padding:19px;cursor:pointer}
-.card:active{background:#f0edff}
-.card .icon{font-size:25px}
-.card h3{font-size:16px;margin:12px 0 6px}
-.card p{font-size:13px;color:#888;margin:0}
-.card:hover{border-color:#9b8aff}
-.section-title{font-size:19px;margin:25px 0 14px}
+body{margin:0;background:#f2f3f7;color:#222;font-family:Arial,sans-serif}
+header{background:#171923;color:white;padding:22px 16px}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;color:#c5c6d0;font-size:13px}
+nav{display:flex;gap:8px;padding:12px;overflow-x:auto;background:white}
+nav button{border:0;background:#eeeef4;padding:11px 15px;border-radius:9px;white-space:nowrap;font-weight:bold}
+nav button.active{background:#6654d9;color:white}
+main{max-width:850px;margin:auto;padding:16px}
 .page{display:none}
 .page.active{display:block}
-.panel{background:white;border:1px solid #e5e5e5;border-radius:13px;padding:20px;margin-bottom:13px}
-input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:15px;margin-top:12px}
-button{background:#7864dc;color:white;border:0;padding:12px 18px;border-radius:9px;margin-top:12px;font-weight:bold}
-.back{background:#333}
-footer{text-align:center;color:#888;padding:30px;font-size:12px}
-@media(max-width:400px){.hero h1{font-size:23px}}
+h2{font-size:21px}
+.card{background:white;padding:16px;border-radius:13px;margin:12px 0;box-shadow:0 2px 8px #00000008}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:white;border:1px solid #eee;border-radius:12px;padding:18px;text-align:left;font-size:15px;font-weight:bold}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;margin:7px 0 12px;font-size:15px;background:white}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:13px 0}
+.small{font-size:12px;color:#888;font-weight:normal}
+.tag{background:#eeeaff;color:#6654d9;padding:5px 9px;border-radius:7px;font-size:12px}
+footer{text-align:center;color:#999;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">AA <span>FARM</span></div>
-<div>ANIME ADVENTURES</div>
+<h1>AA FARM SERVICE</h1>
+<p>ANIME ADVENTURES • ITEM DATABASE</p>
 </header>
 
+<nav>
+<button class="active" onclick="openPage('home',this)">หน้าหลัก</button>
+<button onclick="openPage('items',this)">ไอเท็ม</button>
+<button onclick="openPage('history',this)">ประวัติราคา</button>
+<button onclick="openPage('updates',this)">อัปเดต</button>
+</nav>
+
 <main>
-
 <section id="home" class="page active">
-<div class="hero">
-<div class="status">● WEBSITE ONLINE</div>
-<h1>AA FARM SERVICE</h1>
-<p>Welcome to Anime Adventures Database</p>
-<p>ศูนย์รวมข้อมูลไอเท็ม ราคาซื้อขาย และข่าวสารภายในเกม</p>
+<h2>ยินดีต้อนรับ</h2>
+<div class="card">
+<h3>AA FARM SERVICE</h3>
+<p>ศูนย์รวมข้อมูล Anime Adventures</p>
+<p class="small">ค้นหาไอเท็ม • ดูข้อมูล • ติดตามราคา</p>
 </div>
-
-<div class="section-title">GAME DATABASE</div>
-<div class="menu">
-<div class="card" onclick="openPage('items')">
-<div class="icon">💎</div><h3>Item Database</h3><p>รวมข้อมูลไอเท็ม</p>
-</div>
-<div class="card" onclick="openPage('prices')">
-<div class="icon">📊</div><h3>Price History</h3><p>ประวัติราคาซื้อขาย</p>
-</div>
-<div class="card" onclick="openPage('search')">
-<div class="icon">🔍</div><h3>Item Search</h3><p>ค้นหาไอเท็ม</p>
-</div>
-<div class="card" onclick="openPage('updates')">
-<div class="icon">⚡</div><h3>Live Updates</h3><p>ข้อมูลอัปเดต</p>
-</div>
+<div class="grid">
+<button class="tile" onclick="openPage('items')">📦<br><br>ฐานข้อมูลไอเท็ม</button>
+<button class="tile" onclick="openPage('history')">📈<br><br>ประวัติราคา</button>
+<button class="tile" onclick="openPage('updates')">🔔<br><br>อัปเดตล่าสุด</button>
+<button class="tile" onclick="openPage('items')">🔎<br><br>ค้นหาไอเท็ม</button>
 </div>
 </section>
 
 <section id="items" class="page">
-<h2>💎 Item Database</h2>
-<div class="panel"><p>ฐานข้อมูลไอเท็ม Anime Adventures</p><p>กำลังเตรียมข้อมูล...</p></div>
-<button class="back" onclick="openPage('home')">กลับหน้าหลัก</button>
+<h2>ฐานข้อมูลไอเท็ม</h2>
+<input id="search" placeholder="ค้นหาชื่อไอเท็ม..." oninput="renderItems()">
+<select id="category" onchange="renderItems()">
+<option value="all">ทุกหมวดหมู่</option>
+<option value="unit">Unit</option>
+<option value="material">Material</option>
+<option value="other">Other</option>
+</select>
+<div class="card" id="itemList"></div>
 </section>
 
-<section id="prices" class="page">
-<h2>📊 Price History</h2>
-<div class="panel"><p>ประวัติราคาซื้อขายไอเท็ม</p><p>กำลังเตรียมระบบราคา...</p></div>
-<button class="back" onclick="openPage('home')">กลับหน้าหลัก</button>
-</section>
-
-<section id="search" class="page">
-<h2>🔍 Item Search</h2>
-<div class="panel">
-<p>ค้นหาชื่อไอเท็ม</p>
-<input id="searchInput" placeholder="พิมพ์ชื่อไอเท็ม...">
-<button onclick="alert('ระบบค้นหาจะเปิดใช้งานเมื่อมีฐานข้อมูล')">ค้นหา</button>
+<section id="history" class="page">
+<h2>ประวัติราคา</h2>
+<div class="card">
+<p>📈 ระบบประวัติราคา</p>
+<p class="small">ส่วนนี้จะรองรับข้อมูลราคาเมื่อเชื่อมต่อฐานข้อมูล</p>
 </div>
-<button class="back" onclick="openPage('home')">กลับหน้าหลัก</button>
 </section>
 
 <section id="updates" class="page">
-<h2>⚡ Live Updates</h2>
-<div class="panel"><p>ข้อมูลจาก Discord Runner</p><p>กำลังเตรียมระบบเชื่อมต่อ...</p></div>
-<button class="back" onclick="openPage('home')">กลับหน้าหลัก</button>
+<h2>อัปเดตล่าสุด</h2>
+<div class="card">
+<p>🔔 Live Updates</p>
+<p class="small">ยังไม่ได้เชื่อมต่อ Discord Runner</p>
+</div>
 </section>
-
 </main>
 
-<footer>AA FARM SERVICE © 2026</footer>
+<footer>AA FARM SERVICE • COMMUNITY DATABASE</footer>
 
 <script>
-function openPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo(0,0);
-}
-</script>
+const items=[
+{name:"Example Unit 1",type:"unit",detail:"ตัวอย่างข้อมูล Unit"},
+{name:"Example Unit 2",type:"unit",detail:"ตัวอย่างข้อมูล Unit"},
+{name:"Example Material 1",type:"material",detail:"ตัวอย่าง Material"},
+{name:"Example Material 2",type:"material",detail:"ตัวอย่าง Material"},
+{name:"Example Other 1",type:"other",detail:"ตัวอย่างข้อมูลอื่น"}
+];
 
+function openPage(id,btn){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");
+}
+
+function renderItems(){
+const q=document.getElementById("search").value.toLowerCase();
+const c=document.getElementById("category").value;
+const filtered=items.filter(item=>
+item.name.toLowerCase().includes(q)&&(c==="all"||item.type===c)
+);
+document.getElementById("itemList").innerHTML=filtered.length?
+filtered.map(item=>`
+<div class="item">
+<div><b>${item.name}</b><div class="small">${item.detail}</div></div>
+<span class="tag">${item.type}</span>
+</div>`).join("")
+:"ไม่พบไอเท็ม";
+}
+renderItems();
+</script>
 </body>
 </html>
