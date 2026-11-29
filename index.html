@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AA FARM SERVICE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f6;color:#252631;font-family:Arial,sans-serif}
+header{background:#202127;color:white;padding:17px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:900}
+.logo span{color:#9b8aff}
+main{max-width:900px;margin:auto;padding:20px 15px}
+.hero{background:white;border:1px solid #e5e5e5;border-radius:15px;padding:25px;margin-bottom:22px}
+.status{color:#259c59;font-size:12px}
+.hero h1{font-size:27px;margin:13px 0}
+.hero p{color:#777;font-size:14px;line-height:1.7}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{background:white;border:1px solid #e5e5e5;border-radius:13px;padding:19px;cursor:pointer}
+.card:active{background:#f0edff}
+.card .icon{font-size:25px}
+.card h3{font-size:16px;margin:12px 0 6px}
+.card p{font-size:13px;color:#888;margin:0}
+.card:hover{border-color:#9b8aff}
+.section-title{font-size:19px;margin:25px 0 14px}
+.page{display:none}
+.page.active{display:block}
+.panel{background:white;border:1px solid #e5e5e5;border-radius:13px;padding:20px;margin-bottom:13px}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:15px;margin-top:12px}
+button{background:#7864dc;color:white;border:0;padding:12px 18px;border-radius:9px;margin-top:12px;font-weight:bold}
+.back{background:#333}
+footer{text-align:center;color:#888;padding:30px;font-size:12px}
+@media(max-width:400px){.hero h1{font-size:23px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">AA <span>FARM</span></div>
+<div>ANIME ADVENTURES</div>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+<div class="hero">
+<div class="status">● WEBSITE ONLINE</div>
+<h1>AA FARM SERVICE</h1>
+<p>Welcome to Anime Adventures Database</p>
+<p>ศูนย์รวมข้อมูลไอเท็ม ราคาซื้อขาย และข่าวสารภายในเกม</p>
+</div>
+
+<div class="section-title">GAME DATABASE</div>
+<div class="menu">
+<div class="card" onclick="openPage('items')">
+<div class="icon">💎</div><h3>Item Database</h3><p>รวมข้อมูลไอเท็ม</p>
+</div>
+<div class="card" onclick="openPage('prices')">
+<div class="icon">📊</div><h3>Price History</h3><p>ประวัติราคาซื้อขาย</p>
+</div>
+<div class="card" onclick="openPage('search')">
+<div class="icon">🔍</div><h3>Item Search</h3><p>ค้นหาไอเท็ม</p>
+</div>
+<div class="card" onclick="openPage('updates')">
+<div class="icon">⚡</div><h3>Live Updates</h3><p>ข้อมูลอัปเดต</p>
+</div>
+</div>
+</section>
+
+<section id="items" class="page">
+<h2>💎 Item Database</h2>
+<div class="panel"><p>ฐานข้อมูลไอเท็ม Anime Adventures</p><p>กำลังเตรียมข้อมูล...</p></div>
+<button class="back" onclick="openPage('home')">กลับหน้าหลัก</button>
+</section>
+
+<section id="prices" class="page">
+<h2>📊 Price History</h2>
+<div class="panel"><p>ประวัติราคาซื้อขายไอเท็ม</p><p>กำลังเตรียมระบบราคา...</p></div>
+<button class="back" onclick="openPage('home')">กลับหน้าหลัก</button>
+</section>
+
+<section id="search" class="page">
+<h2>🔍 Item Search</h2>
+<div class="panel">
+<p>ค้นหาชื่อไอเท็ม</p>
+<input id="searchInput" placeholder="พิมพ์ชื่อไอเท็ม...">
+<button onclick="alert('ระบบค้นหาจะเปิดใช้งานเมื่อมีฐานข้อมูล')">ค้นหา</button>
+</div>
+<button class="back" onclick="openPage('home')">กลับหน้าหลัก</button>
+</section>
+
+<section id="updates" class="page">
+<h2>⚡ Live Updates</h2>
+<div class="panel"><p>ข้อมูลจาก Discord Runner</p><p>กำลังเตรียมระบบเชื่อมต่อ...</p></div>
+<button class="back" onclick="openPage('home')">กลับหน้าหลัก</button>
+</section>
+
+</main>
+
+<footer>AA FARM SERVICE © 2026</footer>
+
+<script>
+function openPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
