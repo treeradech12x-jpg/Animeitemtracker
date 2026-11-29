@@ -3,27 +3,26 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AA FARM SERVICE</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f2f3f7;color:#222;font-family:Arial,sans-serif}
 header{background:#171923;color:white;padding:22px 16px}
 header h1{margin:0;font-size:25px}
-header p{margin:7px 0 0;color:#c5c6d0;font-size:13px}
-nav{display:flex;gap:8px;padding:12px;overflow-x:auto;background:white}
-nav button{border:0;background:#eeeef4;padding:11px 15px;border-radius:9px;white-space:nowrap;font-weight:bold}
-nav button.active{background:#6654d9;color:white}
+header p{color:#ccc;font-size:13px}
+nav{display:flex;gap:8px;padding:12px;background:white;overflow:auto}
+button{border:0;padding:12px 16px;border-radius:9px;background:#eee;font-weight:bold}
+button.active{background:#6654d9;color:white}
 main{max-width:850px;margin:auto;padding:16px}
 .page{display:none}
 .page.active{display:block}
-h2{font-size:21px}
-.card{background:white;padding:16px;border-radius:13px;margin:12px 0;box-shadow:0 2px 8px #00000008}
+.card{background:white;padding:16px;border-radius:13px;margin:12px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{background:white;border:1px solid #eee;border-radius:12px;padding:18px;text-align:left;font-size:15px;font-weight:bold}
-input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;margin:7px 0 12px;font-size:15px;background:white}
-.item{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:13px 0}
-.small{font-size:12px;color:#888;font-weight:normal}
+.tile{background:white;text-align:left;padding:20px;border:1px solid #eee}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;margin:8px 0}
+.item{padding:13px 0;border-bottom:1px solid #eee}
+.small{font-size:12px;color:#888}
 .tag{background:#eeeaff;color:#6654d9;padding:5px 9px;border-radius:7px;font-size:12px}
 footer{text-align:center;color:#999;padding:25px;font-size:12px}
 </style>
@@ -47,78 +46,109 @@ footer{text-align:center;color:#999;padding:25px;font-size:12px}
 <div class="card">
 <h3>AA FARM SERVICE</h3>
 <p>ศูนย์รวมข้อมูล Anime Adventures</p>
-<p class="small">ค้นหาไอเท็ม • ดูข้อมูล • ติดตามราคา</p>
+<p class="small">ระบบเชื่อมต่อฐานข้อมูล Supabase</p>
 </div>
 <div class="grid">
 <button class="tile" onclick="openPage('items')">📦<br><br>ฐานข้อมูลไอเท็ม</button>
 <button class="tile" onclick="openPage('history')">📈<br><br>ประวัติราคา</button>
 <button class="tile" onclick="openPage('updates')">🔔<br><br>อัปเดตล่าสุด</button>
-<button class="tile" onclick="openPage('items')">🔎<br><br>ค้นหาไอเท็ม</button>
 </div>
 </section>
 
 <section id="items" class="page">
 <h2>ฐานข้อมูลไอเท็ม</h2>
-<input id="search" placeholder="ค้นหาชื่อไอเท็ม..." oninput="renderItems()">
-<select id="category" onchange="renderItems()">
+<input id="search" placeholder="ค้นหาชื่อไอเท็ม..." oninput="filterItems()">
+<select id="category" onchange="filterItems()">
 <option value="all">ทุกหมวดหมู่</option>
 <option value="unit">Unit</option>
 <option value="material">Material</option>
 <option value="other">Other</option>
 </select>
-<div class="card" id="itemList"></div>
+<button onclick="loadItems()">รีเฟรชข้อมูล</button>
+<div class="card" id="itemList">กำลังโหลดข้อมูล...</div>
 </section>
 
 <section id="history" class="page">
 <h2>ประวัติราคา</h2>
-<div class="card">
-<p>📈 ระบบประวัติราคา</p>
-<p class="small">ส่วนนี้จะรองรับข้อมูลราคาเมื่อเชื่อมต่อฐานข้อมูล</p>
-</div>
+<div class="card">ระบบประวัติราคาจะพัฒนาต่อในขั้นถัดไป</div>
 </section>
 
 <section id="updates" class="page">
 <h2>อัปเดตล่าสุด</h2>
-<div class="card">
-<p>🔔 Live Updates</p>
-<p class="small">ยังไม่ได้เชื่อมต่อ Discord Runner</p>
-</div>
+<div class="card">ระบบอัปเดตจาก Discord Runner จะพัฒนาต่อในขั้นถัดไป</div>
 </section>
 </main>
 
-<footer>AA FARM SERVICE • COMMUNITY DATABASE</footer>
+<footer>AA FARM SERVICE</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const items=[
-{name:"Example Unit 1",type:"unit",detail:"ตัวอย่างข้อมูล Unit"},
-{name:"Example Unit 2",type:"unit",detail:"ตัวอย่างข้อมูล Unit"},
-{name:"Example Material 1",type:"material",detail:"ตัวอย่าง Material"},
-{name:"Example Material 2",type:"material",detail:"ตัวอย่าง Material"},
-{name:"Example Other 1",type:"other",detail:"ตัวอย่างข้อมูลอื่น"}
-];
+const SUPABASE_URL = "https://eovckjvlsroasdwtfvmk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Tb52X2FAEISHMj4FVOvlpg_7ywvOZJx";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let allItems = [];
 
 function openPage(id,btn){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-if(btn)btn.classList.add("active");
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  if(id==="items") loadItems();
 }
 
-function renderItems(){
-const q=document.getElementById("search").value.toLowerCase();
-const c=document.getElementById("category").value;
-const filtered=items.filter(item=>
-item.name.toLowerCase().includes(q)&&(c==="all"||item.type===c)
-);
-document.getElementById("itemList").innerHTML=filtered.length?
-filtered.map(item=>`
-<div class="item">
-<div><b>${item.name}</b><div class="small">${item.detail}</div></div>
-<span class="tag">${item.type}</span>
-</div>`).join("")
-:"ไม่พบไอเท็ม";
+async function loadItems(){
+  const list=document.getElementById("itemList");
+  list.textContent="กำลังโหลดข้อมูล...";
+  const {data,error}=await db
+    .from("items")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    list.textContent="โหลดข้อมูลไม่สำเร็จ: "+error.message;
+    return;
+  }
+
+  allItems=data||[];
+  filterItems();
 }
-renderItems();
+
+function filterItems(){
+  const q=document.getElementById("search").value.toLowerCase();
+  const c=document.getElementById("category").value;
+
+  const filtered=allItems.filter(item=>
+    (item.name||"").toLowerCase().includes(q)&&
+    (c==="all"||item.category===c)
+  );
+
+  const list=document.getElementById("itemList");
+
+  if(filtered.length===0){
+    list.textContent="ยังไม่มีข้อมูลไอเท็ม";
+    return;
+  }
+
+  list.innerHTML=filtered.map(item=>`
+    <div class="item">
+      <b>${escapeHTML(item.name)}</b>
+      <p class="small">${escapeHTML(item.description||"ไม่มีรายละเอียด")}</p>
+      <span class="tag">${escapeHTML(item.category||"other")}</span>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#039;"
+  }[char]));
+}
 </script>
 </body>
 </html>
